@@ -1,8 +1,20 @@
-TODO: command packet structure. add req_past_100, req_hour_interval to radio. Add radio outgoing, scheduler incoming/outgoing, astraeus handler incoming/outgoing
+### **As of HOPLITE-1 3/12/24:**
+TODO: add req_past_100, req_hour_interval to radio. Add radio outgoing, scheduler incoming/outgoing, Astraeus handler incoming/outgoing. Lastly update packet structure to accomodate for all commands.
 
-The CommandHandler serves as the hub for the core hoplite system. All interprocess communication links through it. It is responsible for receiving and parsing commands, and routing necessary information to and from different processes.
+The CommandHandler serves as the hub for the core hoplite system. All interprocess communication links through it. It is responsible for receiving and parsing commands, and routing necessary information to and from different processes. 
 
-As of HOPLITE-1 it's current responsibilities are:
+All communication is done through named pipes, and we pass around JSON structures. Below is the current packet structure that the command handler can parse:
+
+```
+{
+    process: "RADIO" || "SCHEDULER" || "ASTRAEUS",
+    dir: "INCOMING" || "OUTGOING",
+    function: "REQ_TEL" || ...,
+    arguments: [ argument for function ],
+}
+```
+
+Current communication lines managed are:
 * Radio
     * Receive: Commands sent from GC.
         * `REQ_TEL(int selection_flags)`
