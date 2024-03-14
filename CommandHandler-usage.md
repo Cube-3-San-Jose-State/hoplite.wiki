@@ -14,6 +14,10 @@ Below is the current packet structure that the command handler can parse:
     arguments: [ argument for function ],
 }
 ```
+* `process`: Denotes the relevant processes.
+* `dir`: Denotes the relationship with respect to the CMD handler. (eg: a command sent to the astraeus handler is outgoing from the CMD handler. The data returned from that request is incoming.) This determines if the command will be forwarded to the `process`, or handled here.
+* `function`: Name of the relevant function. Listed in section below.
+* `arguments` List of arugmnets if needed.
 ### Summary of current inter-process communication:
 Below is a table displaying the different types of commmunication going on, with respect the the command handler.
 | Process name | CMD Handler Receives | CMD Handler Sends|
@@ -47,3 +51,7 @@ Below is a table displaying the different types of commmunication going on, with
     * `SCHED_INTVL(std::chrono::time_point inital_time, std::chrono::milliseconds repeat_time, String command, int repeat_count)`: Schedules for `command` to be executed at `initial_time`, and again at every `repeat_time` milliseconds, repeating `repeat_count` times.
     * `SCHED_LIST()`: Lists all currently scheduled jobs.
     * `SCHED_CANCEL(int task_id)`: Cancel a scheduled job based on it's `task_id`.
+* Astraeus Handler:
+    * `RET_TEL(String returned_data)` Returns data requested by `REQ_TEL`
+    * `RET_PAST_HUNDRED()` Returns data requested by `REQ_PAST_HUNDRED()`
+    * `RET_PAST_HOUR()` Returns data requested by `REQ_PAST_HOUR()`
