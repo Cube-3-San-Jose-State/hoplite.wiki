@@ -44,11 +44,11 @@ Below is a table displaying the different types of commmunication going on, with
     * `REQ_PAST_HUNDRED()`: Requests the past 100 readings.
     * `REQ_PAST_HOUR()`: Requests 100 readings spread out from the past hour.
 * Scheduler 
-    * `SCHED_ONCE(std::chrono::time_point time, String command)`: Schedules `command` to be forwarded to the CMD handler at the provided `time`.
-        * `std::chrono::time_point time` a scheduled time according to the Pi's local clock for the command to run at.
+    * `SCHED_ONCE(int time_ms, String command)`: Schedules `command` to be forwarded to the CMD handler at the provided `time`.
+        * `int time_ms` a scheduled time according to the Pi's local clock for the command to run at.
         * `String command` a serialized JSON command for the CMD handler to execute at the specified time.
         * eg:`SCHED_ONCE(time, "{process:"SCHEDULER",dir:"OUTGOING",function:"REQ_TEL",arguments:[11010111]}")`
-    * `SCHED_INTVL(std::chrono::time_point inital_time, std::chrono::milliseconds repeat_time, String command, int repeat_count)`: Schedules for `command` to be executed at `initial_time`, and again at every `repeat_time` milliseconds, repeating `repeat_count` times.
+    * `SCHED_INTVL(int initial_time_ms, int repeat_time_ms, String command, int repeat_count)`: Schedules for `command` to be executed at `initial_time`, and again at every `repeat_time` milliseconds, repeating `repeat_count` times.
     * `SCHED_LIST()`: Lists all currently scheduled jobs.
     * `SCHED_CANCEL(int task_id)`: Cancel a scheduled job based on it's `task_id`.
 * Astraeus Handler:
